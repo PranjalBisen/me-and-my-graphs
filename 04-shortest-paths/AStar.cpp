@@ -165,7 +165,8 @@ int aStarGrid(vector<vi>&grid,pii src,pii dest){
     int m=grid[0].size();
     if(!grid[src.F][src.S]||!grid[dest.F][dest.S]) return -1;
 
-    vector<vi>dist(n,vi(m,1e9)); // g value (best actual cost from src)
+    // g value (best actual cost from src)
+    vector<vi>dist(n,vi(m,1e9));
     // openList = pq storing {f, {row, col}} where f = g + h
     priority_queue<pair<int,pii>,vector<pair<int,pii>>,greater<pair<int,pii>>>pq;
 
