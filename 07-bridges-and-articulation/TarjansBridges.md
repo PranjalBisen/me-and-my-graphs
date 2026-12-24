@@ -30,6 +30,18 @@ Think about a triangle `0 - 1 - 2 - 0`:
   - Is edge `1 - 2` a bridge? **NO** — `2` can still reach `1` via `2 - 3 - 1`!
   - Is edge `0 - 1` a bridge? Check `low[1](1) > tin[0](0)` → **YES!** `1`'s whole triangle falls off if you cut `0 - 1`!
 
+## Exact Code Diff vs Articulation Points
+Everything else (`tin`, `low`, `if(it==parent) continue;`, `min(...)`) is identical — literally just these lines change:
+```cpp
+// Bridges (is edge node--it a bridge?)
+if(low[it]>tin[node]) bridges.push_back({node,it});
+
+// Articulation Points (is node itself a cut vertex?)
+if(low[it]>=tin[node]&&parent!=-1) isArt[node]=1;
+// after loop:
+if(parent==-1&&children>1) isArt[node]=1;
+```
+
 ## Robbins' Theorem (The Kosaraju Connection!)
 - Just flipping an undirected graph directly does **nothing** (every edge is already `u <-> v`).
 - **Robbins' Theorem:** an undirected connected graph can be oriented into a **strongly connected** directed graph (1 giant SCC) **iff** it has **no bridges**.

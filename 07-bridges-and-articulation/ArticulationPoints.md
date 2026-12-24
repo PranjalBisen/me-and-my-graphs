@@ -21,6 +21,18 @@ Compare deleting an **edge** vs deleting a **node**:
 3. **Use `isArt[node] = 1` (don't `push_back` inside the loop):**
    - A node with 3 disconnected child subtrees triggers the `if` 3 times — marking a boolean array stops duplicates!
 
+## Exact Code Diff vs Bridges
+Everything else (`tin`, `low`, `if(it==parent) continue;`, `min(...)`) is identical — literally just these lines change:
+```cpp
+// Bridges (is edge node--it a bridge?)
+if(low[it]>tin[node]) bridges.push_back({node,it});
+
+// Articulation Points (is node itself a cut vertex?)
+if(low[it]>=tin[node]&&parent!=-1) isArt[node]=1;
+// after loop:
+if(parent==-1&&children>1) isArt[node]=1;
+```
+
 ## Bridges vs Articulation Points Cheat Sheet
 | | Bridges | Articulation Points |
 |---|---|---|
