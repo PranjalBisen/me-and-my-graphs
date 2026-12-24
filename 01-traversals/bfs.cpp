@@ -153,16 +153,16 @@ static bool compsum(pii a, pii b) {
     return (a.first + a.second < b.first + b.second);
 }
 
-void bfs(){
+void bfs(int source,vector<vi>&adj,vi &vis){
     queue<int>q;
-    vis[source]=true;
+    vis[source]=1;
     q.push(source);
     while(q.size()){
         auto it=q.front();
         q.pop();
         for(auto node:adj[it]){
             if(!vis[node]){
-                vis[node]=true;
+                vis[node]=1;
                 q.push(node);
             }
         }
